@@ -64,3 +64,15 @@ h1,h2,p{margin:0}h1,h2{color:#ffea73;text-shadow:0 .08em #3c1843,0 .12em #150e2b
 #mapTip{position:absolute;top:calc(max(3%,var(--top)) + clamp(28px,6.6vmin,92px) + .66em);left:50%;transform:translateX(-50%);padding:.34em .85em;border-radius:2em;font-size:clamp(14px,2.65vmin,30px);white-space:nowrap;background:#211539bd;color:#fff8ca}
 @media(max-aspect-ratio:1/1){#mapTip{top:calc(var(--top) + 8vw + 16px)}}
 @media(max-height:365px){.homeactions{gap:2.1vh}.modes .btn{min-height:36px}.play{font-size:21px}.boss{font-size:3.85vh}.panel{gap:1.6vh;padding:12px}.panel p{font-size:15px}.panel>.btn{font-size:16px}}
+#Progress{line-height:1.1}
+.celebrate{display:flex;align-items:center;justify-content:center;gap:1vmin}
+.results input{width:100%;font:16px system-ui;user-select:all;-webkit-user-select:all;pointer-events:auto;padding:8px}
+.recordsList{display:grid;grid-template-columns:1fr;gap:1.2vmin;width:100%}
+.record{display:flex;gap:.5em;justify-content:flex-start;padding:.45em .8em .55em;font-size:clamp(15px,2.6vmin,30px)}
+.record img{height:1.2em}.record b{margin-left:auto;color:#ffeda4;font-weight:normal}
+.galleryHead{gap:4vmin}
+#Rush{font-size:clamp(16px,3.3vmin,35px);border-radius:2em}
+@media(orientation:portrait){.galleryHead{padding-left:10vw;gap:3vw}#Rush{font-size:4vw;min-height:40px;padding:.45em .65em .54em}.galleryHead h1{font-size:6vw}.panel .flex button.round{flex:none}}
+@media(max-height:530px){.recordsList{grid-template-columns:1fr 1fr;gap:2vmin}.record{font-size:clamp(13px,3.6vh,18px)}.records p{max-width:36em}.records{gap:1.45vh}.panel.results{gap:1.45vh;padding:2.4vh 5vh}.results .mascot{height:16vh}.results>.btn{font-size:17px}.panel.results h1{font-size:6.6vh}.galleryHead{gap:6vmin}#Rush{min-height:35px}}
+@media(max-height:355px){.records{padding:2vh}.record{min-height:10vh}.gallery{gap:2vh}.results .btn{min-height:32px;padding:.38em .8em .5em}.panel.results .mascot{height:13vh}}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:1/1){.modes button{min-width:24vw;font-size:3.15vw}.homeactions{gap:2vh;bottom:4%}.play{font-size:6.8vw}}
