@@ -77,7 +77,142 @@ h1,h2,p{margin:0}h1,h2{color:#ffea73;text-shadow:0 .08em #3c1843,0 .12em #150e2b
 @media(max-height:355px){.records{padding:2vh}.record{min-height:10vh}.gallery{gap:2vh}.results .btn{min-height:32px;padding:.38em .8em .5em}.panel.results .mascot{height:13vh}}
 @media(min-aspect-ratio:4/5) and (max-aspect-ratio:1/1){.modes button{min-width:24vw;font-size:3.15vw}.homeactions{gap:2vh;bottom:4%}.play{font-size:6.8vw}}
 
-/* Shared controls for the title and pause screens. */
+/* Fairground posters. Keep the live tap targets at a constant size as the
+   portraits move, and make the long names fit down to a 320px-wide phone. */
+.gallery{
+ --gw:min(93vw,160vh,1580px);--gap:min(1.35vw,2.3vh,22px);
+ --row:min(36.7vh,28.2vw,419px);
+ inset:var(--top) 0 var(--bt);gap:min(3.2vh,2.1vw);background:transparent;backdrop-filter:none
+}
+.galleryHead{display:flex;align-items:center;justify-content:center;gap:4.1vmin;width:var(--gw);position:relative}
+.galleryHead h1{
+ color:#ffef95;font-size:min(8.65vh,7.1vw,104px);letter-spacing:.012em;line-height:1.09;
+ -webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;
+ text-shadow:0 .07em #ff952e,0 .125em #571d40,0 .165em #190c2e;transform:rotate(-2deg)
+}
+.racePass{display:grid;justify-items:center;gap:.5em;position:relative}
+.racePass small{position:absolute;top:107%;font-size:clamp(10px,1.8vmin,20px);white-space:nowrap;color:#ffefaa;text-shadow:0 2px #25104c}
+.gallery #Rush{font-size:min(3.8vh,3.1vw,38px);padding:.48em .94em .58em}
+#Rush svg{width:.96em;height:.96em}
+.gallery .roster{display:flex;align-content:center;width:var(--gw);gap:var(--gap);flex-wrap:wrap;justify-content:center}
+.roster .boss{
+ --lit:#ffb552;--mid:#e4414e;--deep:#94213e;
+ isolation:isolate;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;
+ width:calc((100% - 3 * var(--gap)) / 4);height:var(--row);
+ min-height:0;border:solid clamp(2px,.49vmin,6px) #271338;
+ padding:0;gap:0;align-content:stretch;justify-content:stretch;
+ border-radius:16% 16% 11% 11% / 13% 13% 10% 10%;
+ background:linear-gradient(170deg,#fff19d 0%,#ffc04b 49%,#bf5024 76%,#fca937 100%);
+ box-shadow:0 .18em 0 #190c2f,0 .38em .3em #0c07295e;
+ line-height:1.04;font-size:clamp(15px,min(2.02vw,3.63vh),38px);color:#fffaf0;
+ text-shadow:0 .095em .02em #140a29;transition:transform .15s,filter .15s,scale .15s
+}
+.roster .poster1{--lit:#fff583;--mid:#f5823a;--deep:#93274a}
+.roster .poster2{--lit:#ceabff;--mid:#7e48d3;--deep:#34246d}
+.roster .poster3{--lit:#88ffea;--mid:#15b3d2;--deep:#1c438f}
+.roster .poster4{--lit:#ffc773;--mid:#f2559c;--deep:#ac195b}
+.roster .poster5{--lit:#88fff5;--mid:#129baf;--deep:#264396}
+.roster .poster6{--lit:#eabaec;--mid:#6352c3;--deep:#282973}
+.poster{
+ position:relative;display:grid;place-items:center;align-self:stretch;justify-self:stretch;min-height:0;
+ margin:2.3% 2.3% 0;overflow:hidden;border-radius:14% 14% 0 0 / 18% 18% 0 0;
+ background:radial-gradient(ellipse at 50% 54%,var(--lit) 8%,var(--mid) 70%,var(--deep) 112%);
+ box-shadow:inset 0 4px 0 #ffffee52,inset 0 -6px 18px #240d413c
+}
+.poster:before{
+ content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 9deg at 50% 69%,#ffefbb2e 0 8deg,transparent 8deg 20deg);
+ mask-image:linear-gradient(#000,transparent 110%)
+}
+.poster:after{content:'';position:absolute;bottom:4%;left:19%;width:62%;height:10%;background:#240a373d;border-radius:50%}
+.boss img.villain{
+ position:absolute;inset:3.6% 0 auto;width:100%;height:92.5%;z-index:1;object-fit:contain;
+ filter:drop-shadow(0 .13em .06em #1d0f414c);transition:transform .25s cubic-bezier(.19,1,.22,1)
+}
+.boss .slot,.boss .wonStars{
+ position:absolute;top:.5em;left:.52em;min-width:1.7em;height:1.7em;display:grid;place-content:center;
+ font-size:.73em;border-radius:50%;background:#27183fe6;color:#ffed94;border:.11em solid #ffe292;z-index:2
+}
+.boss .wonStars{left:auto;right:.5em;border-radius:1em;color:#ffdc38;letter-spacing:.045em;padding:0 .28em}
+.bossLabel{z-index:1;display:grid;justify-items:center;align-content:center;gap:.18em;line-height:1.02;position:relative;
+ padding:.38em .08em .49em;margin:-.14em 2.3% 2.35%;
+ border-radius:8% 8% 10% 10% / 16% 16% 30% 30%;
+ background:linear-gradient(#3a265f,#211534);
+ box-shadow:inset 0 .09em #664277,0 -.1em #291440}
+.bossLabel>span{letter-spacing:-.018em}
+.boss .bossLabel small{color:#ffe075;font-size:.726em}
+.roster .poster5 .bossLabel>span,.roster .poster6 .bossLabel>span{font-size:.91em}
+@media(hover:hover){.roster .boss:hover{scale:1.038;transform:translateY(-.19em)}.boss:hover .villain{transform:scale(1.06) rotate(-2deg)}}
+@media(max-aspect-ratio:1/1){
+ .gallery{--gw:min(92vw,71vh);--gap:min(2.4vw,1.3vh);--row:min(19.75vh,39vw);gap:min(3.6vw,2vh)}
+ .gallery .roster{width:var(--gw)}
+ .gallery .roster .boss{width:calc((100% - var(--gap)) / 2);font-size:min(4.14vw,3.03vh)}
+ .gallery .galleryHead{gap:3.2vw;padding-left:min(10vw,6.6vh)}
+ .gallery .galleryHead h1{font-size:min(7.8vw,5.4vh)}
+ .gallery #Rush{font-size:min(4.3vw,3.1vh);min-height:38px;padding:.45em .67em .56em}
+ .gallery .bossLabel{padding:.29em .08em .44em;gap:.13em}
+ .gallery .roster .poster6{
+  height:calc(var(--row) * .83);width:100%;grid-template-columns:42% auto;grid-template-rows:100%;
+  border-radius:8% / 18%;overflow:hidden;font-size:min(4.6vw,3.4vh)
+ }
+ .poster6 .poster{margin:3% 0 3% 3%;border-radius:14% 0 0 14% / 15% 0 0 15%}
+ .poster6 .bossLabel{align-self:stretch;justify-self:stretch;margin:2.05% 2.05% 2.05% -2%;gap:.48em;border-radius:5% 10% 10% 5% / 10% 16% 16% 10%}
+ .roster .poster6 .bossLabel>span{font-size:1em}
+ .boss .slot{font-size:.79em}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .gallery{--gw:min(92vw,171vh);--gap:2.2vh;--row:36.2vh;gap:3.6vh}
+ .galleryHead h1{font-size:8.7vh}
+ .gallery #Rush{min-height:9.5vh;font-size:4.14vh}
+ .roster .boss{font-size:4.03vh}
+ .bossLabel{padding:.3em .04em .36em}
+ .boss .bossLabel small{font-size:.77em}
+ .racePass small{font-size:2.58vh}
+}
+@media(max-aspect-ratio:5/4) and (orientation:landscape){.roster .boss{font-size:2.05vw}}
+@media(max-height:600px) and (orientation:portrait){.gallery{--row:19.6vh;gap:1.7vh}.racePass small{font-size:9px}}
+/* The boss health meter is segmented by hits. The lower ribbon leaves the
+   arena clear, even while a warning and a rush timer are visible. */
+.hud.duel{align-items:flex-start;gap:0;pointer-events:none;display:grid;grid-template-columns:1fr minmax(32%,auto) 1fr;justify-items:center}
+.duel .lives{justify-self:start;border-color:#ffebae;padding:.27em .68em .28em .04em;background:#241539ee}
+.duel .lives img{height:2.15em;width:2.15em;object-fit:contain;margin:-.42em -.04em -.15em -.1em}
+.duel>.flex{justify-self:end}.duel .health{display:block;letter-spacing:.04em;white-space:nowrap;font-size:1.08em}
+.duel .opponent{min-width:96%;display:grid;justify-items:stretch;position:relative}
+#bossname{font-size:clamp(16px,4.2vmin,51px);text-shadow:0 .09em #2a1135,0 .13em #270d35;-webkit-text-stroke:.18em #261335;paint-order:stroke fill;letter-spacing:.018em;color:#fff8e1;line-height:1.05}
+.opponent .bar{height:clamp(11px,2.48vmin,28px);margin-top:.58em;position:relative;border:clamp(2px,.38vmin,5px) solid #251335;border-radius:99px;background:#291735dc;box-shadow:0 .065em 0 #150829,0 0 0 1px #fff4bf}
+.opponent .bar:after{content:'';position:absolute;inset:0;background:linear-gradient(to left,#35122a 0 2px,transparent 2px) repeat-x;background-size:calc(100% / var(--count)) 100%}
+#bosshealth{background:linear-gradient(#ff9d8a 0 26%,#ff4867 30% 65%,#e4194a 80%);border-radius:0;transition:width .16s}
+#clock{justify-self:center;font-size:clamp(12px,2.7vmin,28px);color:#fff7c0;text-shadow:0 2px #1e1337;background:#271844e8;border-radius:2em;line-height:1.25;padding:.1em .75em .18em;margin-top:.4em}
+#clock:empty{display:none}
+.duel+#note{top:auto;bottom:10.3%;z-index:1}
+.duel+#note span{font-size:clamp(16px,3.88vmin,41px);background:linear-gradient(#392752,#251636);color:#fff0ac;border:.1em solid #ffe48d;box-shadow:0 .12em #160d26;max-width:72vw;line-height:1.05;padding:.42em 1.18em .53em}
+.duel+#note[data-tone=warning] span{background:linear-gradient(#bb3051,#811634);color:#fff9cf;border-color:#ffd490}
+.duel+#note[data-tone=counter] span,.duel+#note[data-tone=success] span{background:linear-gradient(#177e87,#065075);color:#fff88b;border-color:#aefff5}
+.key.hit.ready{border-color:#fff896;box-shadow:0 0 0 .16em #ffbd27,0 0 .83em #ffdb5c,inset 0 -5px #250e4536}
+.key.hit.cooling{filter:saturate(.55) brightness(.84)}
+.tactic{font-size:.98em;color:#fff5bb!important}
+@media(orientation:portrait){
+ .hud.duel{grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:2.2vh}
+ .duel .opponent{grid-column:1/3;grid-row:2;min-width:min(76vw,48vh)}
+ .duel .lives{font-size:4.46vw;align-self:center}.duel .lives img{height:2em}
+ .duel .opponent #bossname{font-size:min(6.9vw,4.4vh);max-width:85vw;white-space:normal}
+ .opponent .bar{margin-top:.65em;height:clamp(12px,3.4vw,20px)}
+ .duel+#note{bottom:24.65%}.duel+#note span{font-size:clamp(16px,4.62vw,28px);max-width:93vw}
+ .duel~#pad{bottom:max(6.3%,var(--bt))}.duel~#pad>div{gap:1.71vw}
+ #clock{font-size:min(4vw,2.5vh)}
+}
+@media(orientation:landscape) and (pointer:coarse){
+ .duel+#note{bottom:10%}.duel+#note span{max-width:40vw;font-size:min(3.98vh,2.3vw);padding:.39em .8em .45em}
+ .duel~#pad{--s:min(14.1vh,8.81vw,94px);bottom:max(var(--bt),3.9vh)}
+ .duel~#pad>div{gap:1.39vw}.duel~#pad>div:last-child{gap:1.31vw}
+ .duel~#pad .key.hit{font-size:calc(var(--s)*.284)}
+}
+@media(max-height:465px) and (orientation:landscape){
+ .hud.duel .lives{font-size:3.84vh}.opponent .bar{margin-top:.36em}
+ .panel .tactic{font-size:clamp(13px,3.4vh,17px);max-width:68vw}
+}
+@media(prefers-reduced-motion:reduce){.roster .boss:hover,.boss:hover .villain{transform:none}}
+
+
 .panel .flex button.round { flex: none }
 #mixer {
   position: fixed; inset: 0; margin: auto; color: white; width: min(428px,92vw);
@@ -112,3 +247,6 @@ h1,h2,p{margin:0}h1,h2{color:#ffea73;text-shadow:0 .08em #3c1843,0 .12em #150e2b
 .mixFoot button { flex:1; padding-inline:.35em; font-size:clamp(16px,3vmin,21px) }
 @media(max-height:380px){#mixer {padding:10px 18px}.mixRow{margin-block:5px}.mixRow input{height:37px}}
 @media(max-width:360px){.top .flex{gap:4px}.top .round{width:38px;height:38px}}
+
+.options .btn {font-size:clamp(14px,3vmin,26px);padding-inline:.55em}
+@media(max-height:420px){.panel .options button{min-height:34px}.panel .options{gap:6px}.panel .options .btn{font-size:16px}}
